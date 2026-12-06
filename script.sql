@@ -1,31 +1,3 @@
-CREATE DATABASE app_produtores;
-USE app_produtores;
-
-
-CREATE TABLE cliente (
-	id_cliente INT PRIMARY KEY AUTO_INCREMENT,
-	nome VARCHAR(100) NOT NULL,
-	cpf_cnpj VARCHAR(20) NOT NULL UNIQUE,
-	telefone VARCHAR(20) NOT NULL
-);
-
-CREATE TABLE endereco (
-	id_endereco INT PRIMARY KEY AUTO_INCREMENT,
-	id_cliente INT NOT NULL,
-	cidade VARCHAR(100) NOT NULL,
-	bairro VARCHAR(100),
-	rua VARCHAR(100) NOT NULL,
-	numero VARCHAR(10) NOT NULL
-	FOREIGN KEY (id_cliente) REFERENCES cliente(id_cliente)
-);
-
-CREATE TABLE pagamento (
-	id_pag INT PRIMARY KEY AUTO_INCREMENT,
-    valor DECIMAL(10, 2) NOT NULL,
-    tipo_pag VARCHAR(50) NOT NULL,
-    status_pag VARCHAR(30) NOT NULL DEFAULT
-);
-
 create table CREATE DATABASE app_produtores;
 USE app_produtores;
 
