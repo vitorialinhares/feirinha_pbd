@@ -115,3 +115,8 @@ create table pagamento (
 		references pedido(id_pedido) on update cascade on delete cascade,
 	constraint ck_pagamento_valor check(valor>0)
 );
+
+create index idx_produto_nome
+on produto (nome);
+-- O índice foi criado na coluna nome da tabela produto 
+-- para otimizar as consultas de pesquisa de produtos pelo nome, reduzindo o tempo de busca quando houver muitos registros.
