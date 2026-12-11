@@ -1,51 +1,77 @@
 use feira;
 
+-- Qual é o preço médio dos produtos por categoria?
 
--- Liste os produtores que possuem certificação orgânica.
+select c.nome as categoria,
+    ROUND(AVG(p.preco), 2) as preco_medio
+from produto p
+join categoria c on c.id_cat = p.id_cat
+group by c.id_cat, c.nome
+order by preco_medio desc;
 
-select id_produtor, nome, certificacao from produtor where certificacao = 'Orgânico';
+-- Quantos produtos cada produtor fornece?
 
+select pr.nome as produtor, COUNT(p.id_produto) as total_produtos
+from produtor pr left join produto p ON p.id_produtor = pr.id_produtor
+group by pr.id_produtor, pr.nome
+order by total_produtos desc;
 
--- Mostre os produtos com preço entre R$ 5,00 e R$ 30,00.
+-- Qual produtor gerou a maior receita com seus produtos vendidos?
 
-select id_produto, nome, preco from produto where preco between 5 and 30;
+select pr.nome, 
+    SUM(ip.quantidade * ip.preco_uni) as receita
+from produtor pr 
+join produto p using (id_produtor)
+join item_pedido ip using (id_produto)
+group by pr.id_produtor
+order by receita desc
+limit 1;
 
+-- Qual é o valor total em estoque (estoque x preço) de cada produtor?
+select
+    nome,
+    (select SUM(estoque * preco) 
+     from produto 
+     where id_produtor = produtor.id_produtor) as valor_estoque
+from produtor;
 
--- Mostre os cinco produtos mais baratos.
+-- Quais clientes nunca fizeram um pedido?
+select c.nome
+from cliente c
+left join pedido p using (id_cliente)
+where p.id_pedido is null;
 
-select id_produto, nome, preco from produto order by preco asc limit 5;
-
-
--- Liste os clientes em ordem alfabética.
-
-select id_cliente, nome from cliente order by nome asc;
-
-
--- Mostre os pedidos mais recentes primeiro.
-
-select id_pedido, data, hora from pedido order by data desc, hora desc;
-
-
--- Mostre todos os entregadores e suas entregas, incluindo entregadores que nunca realizaram uma entrega.
-
-select 
-
---  Calcule o preço médio de todos os produtos.
-
-select id_produto, nome, preco, estoque, SUM(preco * estoque) / NULLIF(SUM(estoque), 0) AS preco_medio_ponderado
-from produto GROUP BY id_produto, nome;
-
-
---  Conte quantos produtos existem em cada categoria.
-
-select c.nome AS categoria, COUNT(p.id_produto) AS total_produtos
-from categoria c
-left join produto p ON p.id_cat = c.id_cat
-group by c.nome;
-
-
--- Mostre as categorias que possuem mais de 3 produtos.
-
+update pedido
+set id_cliente = 2
+where id_cliente = 1;
 
 
--- Mostre os tipos de pagamento e quantos pagamentos foram realizados em cada tipo.
+-- Quantos pedidos existem em cada status?
+select
+    status, 
+    SUM(1) as total_pedidos
+from pedido
+group by status;
+
+-- Quais pedidos estão agendados para uma data futura?
+select * from pedido where agendado > CURDATE();
+
+-- Qual é o valor total de pagamentos pendentes e pagos?
+select
+    status_pag, 
+    SUM(valor) as valor_total
+from pagamento
+group by status_pag;
+
+-- Qual é a forma de pagamento mais usada e quanto cada uma movimentou?
+select tipo_pag, COUNT(*), SUM(valor)
+from pagamento
+group by tipo_pag
+order by COUNT(*) desc;
+
+-- Quantas entregas cada entregador realizou?
+select e.nome, COUNT(*)
+from entregador e, entrega en
+where e.id_entregador = en.id_entregador
+group by e.id_entregador;
+
