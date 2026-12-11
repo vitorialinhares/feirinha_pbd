@@ -140,11 +140,11 @@ insert into pagamento (id_pedido, status_pag, tipo_pag, valor) values
 (4, 'Pago', 'Pix', (select valor_total from pedido where id_pedido = 4)),
 (5, 'Pendente', 'Crédito', (select valor_total from pedido where id_pedido = 5)),
 (6, 'Pendente', 'Espécie', (select valor_total from pedido where id_pedido = 6)),
-
-update pagamento
-set valor = 150.00
-where id_pedido = 1;
 (7, 'Pago', 'Débito', (select valor_total from pedido where id_pedido = 7)),
 (8, 'Pendente', 'Pix', (select valor_total from pedido where id_pedido = 8)),
 (9, 'Pendente', 'Pix', (select valor_total from pedido where id_pedido = 9)),
 (10, 'Pendente', 'Crédito', (select valor_total from pedido where id_pedido = 10));
+
+update pagamento
+set valor = 150.00
+where id_pedido = 1;
